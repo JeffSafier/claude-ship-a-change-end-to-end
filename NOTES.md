@@ -2,15 +2,14 @@
 
 ## Summary of changes
 
-Added an endpoint to update a user: `PUT /users/:id`.
+Add an update helper in db/store.js.
+Add PUT /users/:id in routes/users.js.
+Validate name and email before accessing the store.
+Return 404 when the store cannot find the user.
+Return 400 if name or email is invalid
+Add NOTES.md.
+Run npm test again.
 
-- `db/store.js`: added `update_user(id, { name, email })`. It looks up the user by id, sets `name` and `email`, and returns the updated user, or `undefined` if the id is not found. It is exported from the module.
-- `routes/users.js`: added the `PUT /users/:id` route.
-  - Returns 400 with `{ error: "name and email are required" }` if `name` or `email` is missing.
-  - Returns 400 with `{ error: "name is invalid" }` or `{ error: "email is invalid" }` if the value is not a string or is whitespace-only.
-  - Returns 404 with `{ error: "User not found" }` if the id does not exist.
-  - Returns 200 with the updated user otherwise.
-- `NOTES.md`: created this file, which `tests/notes.test.js` requires.
 
 ## Commits
 
