@@ -13,7 +13,7 @@ Plan was approved
 
 ## Commits
 
-The feature itself was not split into multiple commits, since it was small. It went in as one commit, and a second small commit added the type and whitespace validation to the PUT route.
+The feature itself was not split into multiple commits, since it was small. It went in as one commit, and a later commit added type validation to the PUT route, and another reordered that validation so it no longer rejects whitespace-only values. The rest are `NOTES.md` updates.
 
 ## Testing
 
@@ -21,7 +21,7 @@ The feature itself was not split into multiple commits, since it was small. It w
 
 ## Known limitations
 
-- Validation checks that `name` and `email` are present, non-empty strings. It does not check email format or reject duplicate emails. `POST /users` has only the presence check, so it does not reject non-string or whitespace-only values.
+- Validation checks that `name` and `email` are present and are strings. It does not reject whitespace-only values, check email format, or reject duplicate emails. `POST /users` has only the presence check.
 - The store method is named `update_user` as requested, which differs from the camelCase names used elsewhere in the store.
 
 ## Model
