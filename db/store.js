@@ -23,7 +23,7 @@ function createUser({ name, email }) {
   users.push(user);
   return user;
 }
-function update_user(id, { name, email }) {
+function updateUser(id, { name, email }) {
   const user = getUserById(id);
   if (!user) {
     return undefined;
@@ -33,4 +33,4 @@ function update_user(id, { name, email }) {
   return user;
 }
 
-module.exports = { getAllUsers, getUserById, createUser, update_user };
+module.exports = { getAllUsers, getUserById, createUser, updateUser };

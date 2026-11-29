@@ -48,7 +48,7 @@ router.put("/:id", (req, res) => {
 
 
 
-  const user = store.update_user(Number(req.params.id), { name, email });
+  const user = store.updateUser(Number(req.params.id), { name, email });
 
   if (!user) {
     return res.status(404).json({ error: "User not found" });
