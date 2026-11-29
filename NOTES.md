@@ -9,7 +9,7 @@ Return 404 when the store cannot find the user.
 Return 400 if name or email is invalid
 Add NOTES.md.
 Run npm test again.
-
+Plan was approved
 
 ## Commits
 
