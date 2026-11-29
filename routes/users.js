@@ -35,17 +35,18 @@ router.post("/", (req, res) => {
 router.put("/:id", (req, res) => {
   const { name, email } = req.body;
 
-  if (!name || !email) {
-    return res.status(400).json({ error: "name and email are required" });
-  }
-
-  if (typeof name !== "string" || name.trim() === "" ){
+  if (name && typeof name !== "string" ){
         return res.status(400).json({ error: "name is invalid" });
   }
 
-   if (typeof email !== "string" || email.trim() === "" ){
+   if (email && typeof email !== "string"){
         return res.status(400).json({ error: "email is invalid" });
   }
+  if (!name || !email || name.trim() === "" || email.trim() === "") {
+    return res.status(400).json({ error: "name and email are required" });
+  }
+
+
 
   const user = store.update_user(Number(req.params.id), { name, email });
 
